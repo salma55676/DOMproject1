@@ -1,4 +1,3 @@
-
 const plusButtons = document.querySelectorAll(".fa-plus-circle");
 const minusButtons = document.querySelectorAll(".fa-minus-circle");
 const deleteButtons = document.querySelectorAll(".fa-trash-alt");
@@ -6,14 +5,16 @@ const likeButtons = document.querySelectorAll(".fa-heart");
 const totalPrice = document.querySelector(".total");
 
 function updateTotal() {
-  const products = document.querySelectorAll(".card-body");
+  const products = document.querySelectorAll(".card");
   let total = 0;
 
   products.forEach(product => {
-    const quantity = parseInt(product.querySelector(".quantity").textContent);
-    const unitPriceText = product.querySelector(".unit-price").textContent;
-    const unitPrice = parseFloat(unitPriceText.replace(" $", ""));
-    total += quantity * unitPrice;
+    if (product.parentElement.style.display !== "none") {
+      const quantity = parseInt(product.querySelector(".quantity").textContent);
+      const unitPriceText = product.querySelector(".unit-price").textContent;
+      const unitPrice = parseFloat(unitPriceText.replace(" $", ""));
+      total += quantity * unitPrice;
+    }
   });
 
   totalPrice.textContent = total + " $";
@@ -38,19 +39,19 @@ minusButtons.forEach(btn => {
   });
 });
 
+deleteButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
 
-// deleteButtons.forEach(btn => {
-//   btn.addEventListener("click", () => {
-//     const card = btn.closest(".card-body");
-//     const quantitySpan = card.querySelector(".quantity");
-//     quantitySpan.textContent = 0;
-//     card.style.display = "none";
-//     updateTotal();
-//   });
-// });
+    const cardContainer = btn.closest(".card").parentElement;
+    const quantitySpan = cardContainer.querySelector(".quantity");
+    quantitySpan.textContent = 0;
+    cardContainer.style.display = "none";
+    updateTotal();
+  });
+});
 
 likeButtons.forEach(btn => {
   btn.addEventListener("click", () => {
     btn.classList.toggle("liked");
   });
-});
+})
